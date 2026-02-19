@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T R Deepika | Portfolio</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: #ffffff;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    a{
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container{
+      width: 92%;
+      max-width: 1000px;
+      margin: auto;
+      padding: 28px 0 60px;
+    }
+
+    /* NAV */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .nav-inner{
+      width: 92%;
+      max-width: 1000px;
+      margin: auto;
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo{
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .logo span{
+      color: #2563eb;
+    }
+
+    .links{
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+      color: rgba(17,24,39,0.7);
+    }
+
+    .links a:hover{
+      color: #111827;
+    }
+
+    .btn{
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: #ffffff;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(37,99,235,0.45);
+    }
+
+    .btn.primary{
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn.primary:hover{
+      filter: brightness(1.05);
+    }
+
+    @media(max-width: 800px){
+      .links{ display: none; }
+    }
+
+    /* HERO */
+    .hero{
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+    }
+
+    .hero h1{
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p{
+      color: rgba(17,24,39,0.75);
+      font-size: 15px;
+      margin-bottom: 16px;
+      max-width: 800px;
+    }
+
+    .hero-actions{
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* SECTIONS */
+    section{
+      margin-top: 34px;
+    }
+
+    .title{
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .card{
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+    }
+
+    /* SKILLS */
+    .skills{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .chip{
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.10);
+      background: rgba(37,99,235,0.05);
+      font-size: 14px;
+      color: rgba(17,24,39,0.85);
+    }
+
+    /* PROJECTS */
+    .projects{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media(max-width: 700px){
+      .projects{ grid-template-columns: 1fr; }
+    }
+
+    .project h3{
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .project p{
+      color: rgba(17,24,39,0.75);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .tags{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.10);
+      color: rgba(17,24,39,0.7);
+      background: rgba(0,0,0,0.02);
+    }
+
+    /* EDUCATION */
+    .edu{
+      display: grid;
+      gap: 10px;
+    }
+
+    .edu-item{
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #ffffff;
+    }
+
+    .edu-item h4{
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .edu-item p{
+      font-size: 14px;
+      color: rgba(17,24,39,0.7);
+    }
+
+    /* CONTACT */
+    .contact-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media(max-width: 800px){
+      .contact-grid{ grid-template-columns: 1fr; }
+    }
+
+    input, textarea{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.12);
+      background: #ffffff;
+      color: #111827;
+      outline: none;
+      font-size: 14px;
+    }
+
+    textarea{
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .muted{
+      color: rgba(17,24,39,0.75);
+      font-size: 14px;
+    }
+
+    .footer{
+      margin-top: 40px;
+      text-align: center;
+      color: rgba(17,24,39,0.55);
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="logo">Deepika<span>.</span></div>
+
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="btn primary" href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1>T R Deepika</h1>
+      <p>
+        B.E. CSE (AI & ML) student from Mysuru. I’m learning DSA and Web Development,
+        and I enjoy building real-world projects using Python, Flask and MySQL.
+      </p>
+
+      <div class="hero-actions">
+        
+        <a class="btn" href="mailto:deepu110305@gmail.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/trdeepika/" target="_blank">LinkedIn</a>
+        
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="title">About</h2>
+      <div class="card">
+        <p class="muted">
+          My objective is to work in a dynamic and challenging environment where I can apply my
+          knowledge and skills while gaining opportunities for career growth and professional development.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="title">Skills</h2>
+      <div class="card">
+        <div class="skills">
+          <span class="chip">Python</span>
+          <span class="chip">C</span>
+          <span class="chip">C++</span>
+          <span class="chip">SQL</span>
+          <span class="chip">OOPs</span>
+          <span class="chip">OS</span>
+          <span class="chip">HTML</span>
+          <span class="chip">DSA</span>
+          <span class="chip">Tableau</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">MySQL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="title">Projects</h2>
+
+      <div class="projects">
+
+        <div class="card project">
+          <h3>Student Document Request Portal</h3>
+          <p>
+            A web-based portal that enables students to request and track official academic
+            documents from their institution.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Flask</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+
+        <div class="card project">
+          <h3>Pedestrian Detection & Zone Monitoring System</h3>
+          <p>
+            A computer vision system that detects pedestrians in images or live video and monitors
+            selected zones to track entry/exit and safety violations.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">YOLO</span>
+            <span class="tag">Computer Vision</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2 class="title">Education</h2>
+      <div class="card edu">
+
+        <div class="edu-item">
+          <h4>B.E. CSE (AI & ML) — GSSSIETW, Mysuru</h4>
+          <p>2022 – Present</p>
+        </div>
+
+       
+
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <h2 class="title">Participations</h2>
+      <div class="card">
+        <p class="muted">• Finalist — AWS Gen AI Ideathon (Hosted at GSSSIETW Mysore)</p>
+        <p class="muted">• Active Member — Google Developer Group</p>
+        <p class="muted">• Selected — Samsung Innovation Campus</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="title">Contact</h2>
+
+      <div class="contact-grid">
+
+        <div class="card">
+          <p class="muted"><b>Email:</b> deepu110305@gmail.com</p>
+          <p class="muted"><b>LinkedIn:</b> linkedin.com/in/trdeepika</p>
+          <p class="muted"><b>Location:</b> Mysuru, Karnataka</p>
+
+          <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap: wrap;">
+            <a class="btn" href="mailto:deepu110305@gmail.com">Email Me</a>
+            <a class="btn" href="https://www.linkedin.com/in/trdeepika/" target="_blank">LinkedIn</a>
+          </div>
+        </div>
+
+        <form class="card" onsubmit="sendMessage(event)">
+          <input id="name" type="text" placeholder="Your Name" required />
+          <input id="email" type="email" placeholder="Your Email" required />
+          <textarea id="message" placeholder="Your Message" required></textarea>
+          <button class="btn primary" type="submit">Send Message</button>
+          <p id="status" class="muted" style="margin-top: 10px;"></p>
+        </form>
+
+      </div>
+    </section>
+
+    <div class="footer">
+      © <span id="year"></span> T R Deepika • Simple Portfolio Website
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("year").innerText = new Date().getFullYear();
+
+    function sendMessage(e){
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+
+      document.getElementById("status").innerText =
+        "✅ Thanks " + name + "! This form is demo. Use EmailJS to make it real.";
+
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
