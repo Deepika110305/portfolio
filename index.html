@@ -1,3 +1,5 @@
+is this good
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,56 +7,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>T R Deepika | Portfolio</title>
 
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
   <style>
     *{
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body{
-      background: #ffffff;
-      color: #111827;
-      line-height: 1.6;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.7;
+      scroll-behavior: smooth;
     }
 
     a{
       text-decoration: none;
-      color: inherit;
     }
 
     .container{
-      width: 92%;
+      width: 90%;
       max-width: 1000px;
       margin: auto;
-      padding: 28px 0 60px;
+      padding: 40px 0 80px;
     }
 
-    /* NAV */
+    /* NAVIGATION */
     .nav{
       position: sticky;
       top: 0;
-      z-index: 99;
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(0,0,0,0.08);
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .nav-inner{
-      width: 92%;
+      width: 90%;
       max-width: 1000px;
       margin: auto;
-      padding: 14px 0;
+      padding: 18px 0;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
     }
 
     .logo{
       font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.3px;
+      font-size: 18px;
     }
 
     .logo span{
@@ -63,131 +66,99 @@
 
     .links{
       display: flex;
-      gap: 16px;
-      font-size: 14px;
-      color: rgba(17,24,39,0.7);
+      gap: 22px;
+      font-size: 15px;
+    }
+
+    .links a{
+      color: #475569;
+      transition: 0.3s;
     }
 
     .links a:hover{
-      color: #111827;
+      color: #2563eb;
     }
 
-    .btn{
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(0,0,0,0.12);
-      background: #ffffff;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-    }
-
-    .btn:hover{
-      transform: translateY(-1px);
-      border-color: rgba(37,99,235,0.45);
-    }
-
-    .btn.primary{
-      background: #2563eb;
-      color: #ffffff;
-      border: none;
-      font-weight: 700;
-    }
-
-    .btn.primary:hover{
-      filter: brightness(1.05);
-    }
-
-    @media(max-width: 800px){
-      .links{ display: none; }
+    @media(max-width: 768px){
+      .links{
+        display: none;
+      }
     }
 
     /* HERO */
     .hero{
-      margin-top: 26px;
-      padding: 22px;
-      border-radius: 16px;
-      border: 1px solid rgba(0,0,0,0.08);
-      background: #ffffff;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      text-align: center;
+      padding: 60px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      margin-top: 40px;
     }
 
     .hero h1{
-      font-size: 34px;
-      line-height: 1.2;
-      margin-bottom: 10px;
+      font-size: 38px;
+      margin-bottom: 14px;
     }
 
     .hero p{
-      color: rgba(17,24,39,0.75);
-      font-size: 15px;
-      margin-bottom: 16px;
-      max-width: 800px;
+      max-width: 700px;
+      margin: auto;
+      opacity: 0.95;
     }
 
-    .hero-actions{
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* SECTIONS */
+    /* SECTION */
     section{
-      margin-top: 34px;
+      margin-top: 60px;
     }
 
     .title{
-      font-size: 18px;
-      margin-bottom: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 18px;
     }
 
     .card{
-      padding: 18px;
-      border-radius: 16px;
-      border: 1px solid rgba(0,0,0,0.08);
+      padding: 24px;
+      border-radius: 18px;
       background: #ffffff;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: 0.3s ease;
+    }
+
+    .card:hover{
+      transform: translateY(-4px);
     }
 
     /* SKILLS */
     .skills{
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 12px;
     }
 
     .chip{
-      padding: 8px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(0,0,0,0.10);
-      background: rgba(37,99,235,0.05);
+      background: #eff6ff;
+      color: #2563eb;
       font-size: 14px;
-      color: rgba(17,24,39,0.85);
+      font-weight: 500;
     }
 
     /* PROJECTS */
     .projects{
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media(max-width: 700px){
-      .projects{ grid-template-columns: 1fr; }
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
     }
 
     .project h3{
-      font-size: 16px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .project p{
-      color: rgba(17,24,39,0.75);
       font-size: 14px;
+      color: #475569;
       margin-bottom: 12px;
     }
 
@@ -195,77 +166,57 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
     }
 
     .tag{
-      font-size: 12px;
       padding: 6px 10px;
+      font-size: 12px;
       border-radius: 999px;
-      border: 1px solid rgba(0,0,0,0.10);
-      color: rgba(17,24,39,0.7);
-      background: rgba(0,0,0,0.02);
+      background: #f1f5f9;
+      color: #475569;
     }
 
     /* EDUCATION */
-    .edu{
-      display: grid;
-      gap: 10px;
-    }
-
     .edu-item{
-      padding: 14px;
+      padding: 16px;
       border-radius: 14px;
-      border: 1px solid rgba(0,0,0,0.08);
-      background: #ffffff;
-    }
-
-    .edu-item h4{
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .edu-item p{
-      font-size: 14px;
-      color: rgba(17,24,39,0.7);
+      background: #f8fafc;
+      margin-bottom: 12px;
     }
 
     /* CONTACT */
-    .contact-grid{
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media(max-width: 800px){
-      .contact-grid{ grid-template-columns: 1fr; }
-    }
-
-    input, textarea{
-      width: 100%;
-      padding: 12px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(0,0,0,0.12);
-      background: #ffffff;
-      color: #111827;
-      outline: none;
+    .btn{
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
       font-size: 14px;
+      transition: 0.3s;
+      display: inline-block;
     }
 
-    textarea{
-      min-height: 120px;
-      resize: vertical;
+    .btn:hover{
+      background: #1d4ed8;
+    }
+
+    .linkedin-btn{
+      background:#0A66C2;
+    }
+
+    .linkedin-btn:hover{
+      background:#004182;
     }
 
     .muted{
-      color: rgba(17,24,39,0.75);
+      color: #64748b;
       font-size: 14px;
     }
 
+    /* FOOTER */
     .footer{
-      margin-top: 40px;
+      margin-top: 60px;
       text-align: center;
-      color: rgba(17,24,39,0.55);
+      color: #94a3b8;
       font-size: 13px;
     }
   </style>
@@ -273,11 +224,10 @@
 
 <body>
 
-  <!-- NAV -->
+  <!-- NAVIGATION -->
   <div class="nav">
     <div class="nav-inner">
-      <div class="logo">Deepika<span>.</span></div>
-
+      <div class="logo">T R Deepika<span>.</span></div>
       <div class="links">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
@@ -285,8 +235,6 @@
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </div>
-
-      <a class="btn primary" href="#contact">Contact</a>
     </div>
   </div>
 
@@ -294,27 +242,22 @@
 
     <!-- HERO -->
     <div class="hero">
-      <h1>T R Deepika</h1>
+      <h1>Hello, I'm Deepika 👋</h1>
       <p>
-        B.E. CSE (AI & ML) student from Mysuru. I’m learning DSA and Web Development,
-        and I enjoy building real-world projects using Python, Flask and MySQL.
+        Passionate about software development and building meaningful solutions.
+        I enjoy exploring new technologies, solving real-world problems,
+        and continuously improving my technical skills.
       </p>
-
-      <div class="hero-actions">
-        
-        <a class="btn" href="mailto:deepu110305@gmail.com">Email</a>
-        <a class="btn" href="https://www.linkedin.com/in/trdeepika/" target="_blank">LinkedIn</a>
-        
-      </div>
     </div>
 
     <!-- ABOUT -->
     <section id="about">
-      <h2 class="title">About</h2>
+      <h2 class="title">Objective</h2>
       <div class="card">
         <p class="muted">
-          My objective is to work in a dynamic and challenging environment where I can apply my
-          knowledge and skills while gaining opportunities for career growth and professional development.
+          My objective is to work in a dynamic and growth-oriented organization where I can apply my technical expertise in software development and problem-solving.
+          I am eager to enhance my skills in emerging technologies, contribute to innovative solutions, and continuously learn to stay updated with industry advancements. 
+          I strive to deliver high-quality work while collaborating effectively within a team environment.
         </p>
       </div>
     </section>
@@ -329,7 +272,7 @@
           <span class="chip">C++</span>
           <span class="chip">SQL</span>
           <span class="chip">OOPs</span>
-          <span class="chip">OS</span>
+          <span class="chip">Operating Systems</span>
           <span class="chip">HTML</span>
           <span class="chip">DSA</span>
           <span class="chip">Tableau</span>
@@ -342,14 +285,12 @@
     <!-- PROJECTS -->
     <section id="projects">
       <h2 class="title">Projects</h2>
-
       <div class="projects">
 
         <div class="card project">
           <h3>Student Document Request Portal</h3>
           <p>
-            A web-based portal that enables students to request and track official academic
-            documents from their institution.
+            Web-based portal enabling students to request and track academic documents efficiently.
           </p>
           <div class="tags">
             <span class="tag">HTML</span>
@@ -361,17 +302,15 @@
         </div>
 
         <div class="card project">
-          <h3>Pedestrian Detection & Zone Monitoring System</h3>
+          <h3>Pedestrian Detection & Zone Monitoring</h3>
           <p>
-            A computer vision system that detects pedestrians in images or live video and monitors
-            selected zones to track entry/exit and safety violations.
+            Computer vision system that detects pedestrians and monitors restricted zones for safety analysis.
           </p>
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">OpenCV</span>
             <span class="tag">NumPy</span>
             <span class="tag">YOLO</span>
-            <span class="tag">Computer Vision</span>
           </div>
         </div>
 
@@ -381,74 +320,50 @@
     <!-- EDUCATION -->
     <section id="education">
       <h2 class="title">Education</h2>
-      <div class="card edu">
-
+      <div class="card">
         <div class="edu-item">
           <h4>B.E. CSE (AI & ML) — GSSSIETW, Mysuru</h4>
-          <p>2022 – Present</p>
+          <p class="muted">2022 – Present</p>
         </div>
-
-       
-
-      </div>
-    </section>
-
-    <!-- ACHIEVEMENTS -->
-    <section id="achievements">
-      <h2 class="title">Participations</h2>
-      <div class="card">
-        <p class="muted">• Finalist — AWS Gen AI Ideathon (Hosted at GSSSIETW Mysore)</p>
-        <p class="muted">• Active Member — Google Developer Group</p>
-        <p class="muted">• Selected — Samsung Innovation Campus</p>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact">
       <h2 class="title">Contact</h2>
+      <div class="card">
 
-      <div class="contact-grid">
+        <p class="muted">
+          <b>Email:</b> 
+          <a href="mailto:deepu110305@gmail.com">
+            deepu110305@gmail.com
+          </a>
+        </p>
 
-        <div class="card">
-          <p class="muted"><b>Email:</b> deepu110305@gmail.com</p>
-          <p class="muted"><b>LinkedIn:</b> linkedin.com/in/trdeepika</p>
-          <p class="muted"><b>Location:</b> Mysuru, Karnataka</p>
+        <div style="margin-top:15px; display:flex; gap:12px; flex-wrap:wrap;">
+          
+          <a class="btn" href="mailto:deepu110305@gmail.com">
+            <i class="fa-solid fa-envelope"></i> Email Me
+          </a>
 
-          <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap: wrap;">
-            <a class="btn" href="mailto:deepu110305@gmail.com">Email Me</a>
-            <a class="btn" href="https://www.linkedin.com/in/trdeepika/" target="_blank">LinkedIn</a>
-          </div>
+          <a class="btn linkedin-btn"
+             href="https://www.linkedin.com/in/trdeepika/"
+             target="_blank">
+            <i class="fa-brands fa-linkedin"></i> View LinkedIn
+          </a>
+
         </div>
-
-        <form class="card" onsubmit="sendMessage(event)">
-          <input id="name" type="text" placeholder="Your Name" required />
-          <input id="email" type="email" placeholder="Your Email" required />
-          <textarea id="message" placeholder="Your Message" required></textarea>
-          <button class="btn primary" type="submit">Send Message</button>
-          <p id="status" class="muted" style="margin-top: 10px;"></p>
-        </form>
-
       </div>
     </section>
 
     <div class="footer">
-      © <span id="year"></span> T R Deepika • Simple Portfolio Website
+      © <span id="year"></span> T R Deepika • Portfolio
     </div>
 
   </div>
 
   <script>
     document.getElementById("year").innerText = new Date().getFullYear();
-
-    function sendMessage(e){
-      e.preventDefault();
-      const name = document.getElementById("name").value.trim();
-
-      document.getElementById("status").innerText =
-        "✅ Thanks " + name + "! This form is demo. Use EmailJS to make it real.";
-
-      e.target.reset();
-    }
   </script>
 
 </body>
